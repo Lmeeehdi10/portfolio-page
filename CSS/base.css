@@ -18,7 +18,8 @@
   --color-danger: #ff6b6b;
 
   /* Typografie */
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Oswald", "Inter", system-ui, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
@@ -81,9 +82,15 @@ h3 {
   letter-spacing: 0.01em;
 }
 
-h1 { font-size: var(--fs-hero); }
-h2 { font-size: var(--fs-xl); }
-h3 { font-size: var(--fs-lg); }
+h1 {
+  font-size: var(--fs-hero);
+}
+h2 {
+  font-size: var(--fs-xl);
+}
+h3 {
+  font-size: var(--fs-lg);
+}
 
 p {
   margin: 0 0 var(--space-4);

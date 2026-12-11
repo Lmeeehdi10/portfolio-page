@@ -2,7 +2,6 @@
    Layout: Container, Header, Navigation, Seitenbereiche, Footer
    Mobile-first – grössere Bildschirme werden per Media Query ergänzt.
    ========================================================================== */
-
 .container {
   width: 100%;
   max-width: var(--container);
@@ -69,7 +68,9 @@
   height: 2px;
   background: var(--color-text);
   border-radius: 2px;
-  transition: transform var(--transition), background var(--transition);
+  transition:
+    transform var(--transition),
+    background var(--transition);
 }
 
 .nav-toggle-bar {
@@ -83,8 +84,12 @@
   left: 0;
 }
 
-.nav-toggle-bar::before { top: -6px; }
-.nav-toggle-bar::after { top: 6px; }
+.nav-toggle-bar::before {
+  top: -6px;
+}
+.nav-toggle-bar::after {
+  top: 6px;
+}
 
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar {
   background: transparent;
@@ -148,7 +153,11 @@ main {
   padding: var(--space-6) var(--space-5);
   overflow: hidden;
   background:
-    radial-gradient(circle at 85% 20%, rgba(46, 224, 127, 0.25), transparent 45%),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(46, 224, 127, 0.25),
+      transparent 45%
+    ),
     repeating-linear-gradient(90deg, #13241c 0 60px, #11211a 60px 120px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
