@@ -579,6 +579,85 @@
   gap: var(--space-1);
 }
 
+.fav-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.fav-card__body p {
+  margin: 0;
+}
+
+.fav-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fav-stat {
+  padding: var(--space-2);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.fav-stat dt {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.fav-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+}
+
+.fav-next {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-sm);
+}
+
+.fav-label {
+  color: var(--color-accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fav-meta {
+  font-size: var(--fs-sm);
+}
+
+.skeleton {
+  display: block;
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2),
+    var(--color-border),
+    var(--color-surface-2)
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.2s infinite;
+}
+
+.skeleton--short {
+  width: 60%;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
 /* ---------- Toast ---------- */
 
 .toast-region {
