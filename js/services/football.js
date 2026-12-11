@@ -2,13 +2,13 @@
  * Zentrale Daten-Schnittstelle der App.
  * Entscheidet pro Liga, welche API zuständig ist, und cached die Ergebnisse.
  */
-import { CACHE_TTL, LEAGUES, getLeague } from '../config.js';
-import { cached } from './cache.js';
-import * as espn from './espn.js';
+import { CACHE_TTL, LEAGUES, getLeague } from "../config.js";
+import { cached } from "./cache.js";
+import * as espn from "./espn.js";
 
 const providers = { espn };
 
-const todayIso = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD in lokaler Zeit
+const todayIso = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD in lokaler Zeit
 
 function matchesTtl(date) {
   const today = todayIso();
@@ -34,8 +34,9 @@ export async function getMatchesByDate(date) {
   const failed = [];
   results.forEach((result, index) => {
     const league = LEAGUES[index];
-    if (result.status === 'rejected') failed.push(league.name);
-    else if (result.value.length > 0) groups.push({ league, matches: result.value });
+    if (result.status === "rejected") failed.push(league.name);
+    else if (result.value.length > 0)
+      groups.push({ league, matches: result.value });
   });
   return { groups, failed };
 }
@@ -47,11 +48,29 @@ export function getStandings(leagueId) {
   );
 }
 
+/**
+ * Alle Teams einer Liga, alphabetisch sortiert.
+ * Die Teams stammen aus der Tabelle – so gibt es zu jedem wählbaren Team sicher eine Tabelle.
+ */
 export function getTeams(leagueId) {
-  const league = getLeague(leagueId);
-  return cached(`teams:${leagueId}`, CACHE_TTL.teams, () => providers[league.provider].fetchTeams(leagueId));
+  return cached(`teams:${leagueId}`, CACHE_TTL.teams, async () => {
+    const groups = await getStandings(leagueId);
+    return groups
+      .flatMap((group) => group.rows)
+      .map(({ teamId, provider, name, shortName, logo }) => ({
+        id: teamId,
+        provider,
+        leagueId,
+        name,
+        shortName,
+        logo,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name, "de"));
+  });
 }
 
 export function getNextMatch(leagueId, teamId) {
-  return cached(`next:${leagueId}:${teamId}`, CACHE_TTL.nextMatch, () => espn.fetchNextMatch(leagueId, teamId));
+  return cached(`next:${leagueId}:${teamId}`, CACHE_TTL.nextMatch, () =>
+    espn.fetchNextMatch(leagueId, teamId),
+  );
 }
