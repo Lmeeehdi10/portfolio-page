@@ -62,9 +62,59 @@
         <div class="section-header">
           <div>
             <h2 id="favorites-title">Meine Teams</h2>
-            <p class="text-muted">Noch keine Teams gespeichert.</p>
+            <p class="text-muted">
+              Sortiere oder entferne deine Teams jederzeit.
+            </p>
+          </div>
+          <span id="favorites-count" class="badge">0 / 10</span>
+        </div>
+        <div id="favorite-list" aria-live="polite"></div>
+      </section>
+
+      <section
+        id="team-hinzufuegen"
+        class="section"
+        aria-labelledby="search-title"
+      >
+        <div class="section-header">
+          <div>
+            <h2 id="search-title">Team hinzufügen</h2>
+            <p class="text-muted">
+              Wähle eine Liga oder suche direkt nach einem Teamnamen.
+            </p>
           </div>
         </div>
+
+        <form id="team-search" class="card search-form" novalidate>
+          <div class="field">
+            <label for="search-league">Liga</label>
+            <select id="search-league" class="select">
+              <option value="all">Alle Ligen</option>
+            </select>
+          </div>
+          <div class="field field--grow">
+            <label for="search-query">Teamname</label>
+            <input
+              id="search-query"
+              class="input"
+              type="search"
+              placeholder="z. B. Arsenal, Bayern, Benfica"
+              maxlength="40"
+              autocomplete="off"
+              aria-describedby="search-error"
+            />
+            <p id="search-error" class="field__error" aria-live="assertive"></p>
+          </div>
+          <button class="btn btn--primary search-form__submit" type="submit">
+            Suchen
+          </button>
+        </form>
+
+        <div
+          id="search-results"
+          class="search-results"
+          aria-live="polite"
+        ></div>
       </section>
     </main>
 

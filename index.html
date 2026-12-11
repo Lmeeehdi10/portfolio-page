@@ -67,7 +67,88 @@
             </p>
           </div>
         </div>
+        <div class="toolbar card">
+          <div class="date-nav">
+            <button
+              id="date-prev"
+              class="btn btn--secondary btn--icon"
+              type="button"
+              aria-label="Vorheriger Tag"
+            >
+              ‹
+            </button>
+            <label class="date-nav__current">
+              <strong id="date-label">Heute</strong>
+              <input id="date-input" type="date" aria-label="Datum wählen" />
+            </label>
+            <button
+              id="date-next"
+              class="btn btn--secondary btn--icon"
+              type="button"
+              aria-label="Nächster Tag"
+            >
+              ›
+            </button>
+            <button id="date-today" class="btn btn--secondary" type="button">
+              Heute
+            </button>
+          </div>
+
+          <div class="filters">
+            <div
+              class="chip-group"
+              role="group"
+              aria-label="Spiele nach Status filtern"
+            >
+              <button
+                class="chip is-active"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                Alle
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-filter="live"
+                aria-pressed="false"
+              >
+                Live
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-filter="upcoming"
+                aria-pressed="false"
+              >
+                Anstehend
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-filter="finished"
+                aria-pressed="false"
+              >
+                Beendet
+              </button>
+            </div>
+            <label class="field field--inline">
+              <span class="visually-hidden">Liga filtern</span>
+              <select id="league-filter" class="select">
+                <option value="all">Alle Ligen</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="match-summary" class="summary" aria-live="polite"></div>
         <div id="matches" class="matches-grid" aria-live="polite"></div>
+        <nav
+          id="pagination"
+          class="pagination"
+          aria-label="Seiten der Spielübersicht"
+        ></nav>
       </section>
     </main>
 
