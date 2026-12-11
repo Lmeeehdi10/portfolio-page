@@ -15,6 +15,15 @@ export const API = {
  * selectable: Teams dieser Liga können als Favorit gewählt werden (inkl. Tabelle)
  */
 export const LEAGUES = [
+  // Die Super League kommt von TheSportsDB (ESPN hat keine aktuellen Daten dazu)
+  {
+    id: "sui.1",
+    name: "Super League",
+    country: "Schweiz",
+    provider: "sportsdb",
+    providerId: "4675",
+    selectable: false,
+  },
   {
     id: "eng.1",
     name: "Premier League",

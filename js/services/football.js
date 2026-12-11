@@ -1,12 +1,14 @@
 /**
  * Zentrale Daten-Schnittstelle der App.
- * Entscheidet pro Liga, welche API zuständig ist, und cached die Ergebnisse.
+ * Entscheidet pro Liga, welche API zuständig ist, kombiniert die Daten
+ * beider Anbieter und cached die Ergebnisse.
  */
 import { CACHE_TTL, LEAGUES, getLeague } from "../config.js";
 import { cached } from "./cache.js";
 import * as espn from "./espn.js";
+import * as sportsdb from "./sportsdb.js";
 
-const providers = { espn };
+const providers = { espn, sportsdb };
 
 const todayIso = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD in lokaler Zeit
 
@@ -72,5 +74,12 @@ export function getTeams(leagueId) {
 export function getNextMatch(leagueId, teamId) {
   return cached(`next:${leagueId}:${teamId}`, CACHE_TTL.nextMatch, () =>
     espn.fetchNextMatch(leagueId, teamId),
+  );
+}
+
+/** Stadion, Gründungsjahr usw. von TheSportsDB – ergänzt die ESPN-Daten */
+export function getTeamInfo(team) {
+  return cached(`info:${team.provider}:${team.id}`, CACHE_TTL.teamInfo, () =>
+    sportsdb.fetchTeamInfo(team),
   );
 }
