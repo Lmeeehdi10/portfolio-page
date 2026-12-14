@@ -1,8 +1,14 @@
 /**
  * Startseite: Aktuelle Spiele aller Ligen mit Datumsauswahl, Filtern und Pagination.
+ * Spiele der Lieblingsteams werden hervorgehoben und lassen sich separat filtern.
  */
 import { CACHE_TTL, LEAGUES, LEAGUES_PER_PAGE } from "../config.js";
 import { getMatchesByDate } from "../services/football.js";
+import {
+  getFavorites,
+  onFavoritesChange,
+  teamKey,
+} from "../store/favorites.js";
 import { el, render } from "../ui/dom.js";
 import {
   emptyState,
@@ -10,11 +16,19 @@ import {
   leagueGroup,
   loadingState,
   pagination,
+  teamLogo,
 } from "../ui/components.js";
 import { formatDay, shiftDate, todayIso } from "../ui/format.js";
 
+let favoriteKeys = new Set(getFavorites().map(teamKey));
+
+const involvesFavorite = (match) =>
+  favoriteKeys.has(teamKey(match.home)) ||
+  favoriteKeys.has(teamKey(match.away));
+
 const STATUS_FILTERS = {
   all: () => true,
+  favorites: involvesFavorite,
   live: (match) => match.status === "in",
   upcoming: (match) => match.status === "pre",
   finished: (match) => match.status === "post",
@@ -41,6 +55,7 @@ const dom = {
   today: document.getElementById("date-today"),
   chips: document.querySelectorAll("[data-filter]"),
   leagueSelect: document.getElementById("league-filter"),
+  strip: document.getElementById("favorite-strip"),
 };
 
 /** Wendet Liga- und Statusfilter an und entfernt leere Ligen */
@@ -89,7 +104,9 @@ function renderMatches() {
     const text =
       state.groups.length === 0
         ? "An diesem Tag finden in den unterstützten Ligen keine Spiele statt."
-        : "Für diesen Filter gibt es keine Spiele.";
+        : state.filter === "favorites"
+          ? "Deine Lieblingsteams spielen an diesem Tag nicht."
+          : "Für diesen Filter gibt es keine Spiele.";
     render(dom.list, emptyState("Keine Spiele", text));
     render(dom.pagination);
     return;
@@ -100,7 +117,7 @@ function renderMatches() {
     dom.list,
     groups
       .slice(start, start + LEAGUES_PER_PAGE)
-      .map((group) => leagueGroup(group)),
+      .map((group) => leagueGroup(group, involvesFavorite)),
   );
   render(dom.pagination, pagination(state.page, totalPages, goToPage));
 }
@@ -109,6 +126,42 @@ function goToPage(page) {
   state.page = page;
   renderMatches();
   dom.section.scrollIntoView({ block: "start" });
+}
+
+/** Kurzübersicht der Lieblingsteams mit Link zum Anpassen */
+function renderFavoriteStrip(favorites) {
+  if (favorites.length === 0) {
+    render(
+      dom.strip,
+      el("p", { class: "text-muted" }, "Du hast noch keine Lieblingsteams. "),
+      el(
+        "a",
+        { class: "btn btn--primary btn--sm", href: "lieblingsteams/" },
+        "Teams auswählen",
+      ),
+    );
+    return;
+  }
+  render(
+    dom.strip,
+    el(
+      "ul",
+      { class: "fav-strip__list" },
+      favorites.map((team) =>
+        el(
+          "li",
+          { class: "fav-chip" },
+          teamLogo(team.logo, team.name, 20),
+          team.shortName ?? team.name,
+        ),
+      ),
+    ),
+    el(
+      "a",
+      { class: "btn btn--secondary btn--sm", href: "lieblingsteams/" },
+      "Anpassen",
+    ),
+  );
 }
 
 function renderDate() {
@@ -185,7 +238,15 @@ export function initHomePage() {
     ...LEAGUES.map((league) => el("option", { value: league.id }, league.name)),
   );
   renderDate();
+  renderFavoriteStrip(getFavorites());
   bindEvents();
+
+  onFavoritesChange((favorites) => {
+    favoriteKeys = new Set(favorites.map(teamKey));
+    renderFavoriteStrip(favorites);
+    renderMatches();
+  });
+
   loadMatches();
   startAutoRefresh();
 }
