@@ -12,11 +12,11 @@ export function el(tag, attrs = {}, ...children) {
 
   Object.entries(attrs).forEach(([key, value]) => {
     if (value === null || value === undefined || value === false) return;
-    if (key === 'class') node.className = value;
-    else if (key === 'dataset') Object.assign(node.dataset, value);
-    else if (key.startsWith('on') && typeof value === 'function') {
+    if (key === "class") node.className = value;
+    else if (key === "dataset") Object.assign(node.dataset, value);
+    else if (key.startsWith("on") && typeof value === "function") {
       node.addEventListener(key.slice(2).toLowerCase(), value);
-    } else if (value === true) node.setAttribute(key, '');
+    } else if (value === true) node.setAttribute(key, "");
     else node.setAttribute(key, value);
   });
 
@@ -27,7 +27,9 @@ export function el(tag, attrs = {}, ...children) {
 function append(node, children) {
   children.flat(Infinity).forEach((child) => {
     if (child === null || child === undefined || child === false) return;
-    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    node.append(
+      child instanceof Node ? child : document.createTextNode(String(child)),
+    );
   });
 }
 

@@ -21,6 +21,12 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body data-page="home">
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <noscript
+      ><p class="noscript">
+        Bitte aktiviere JavaScript, um Spiele und Tabellen zu laden.
+      </p></noscript
+    >
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./">
@@ -52,6 +58,11 @@
           Alle Spiele des Tages, deine Lieblingsteams und ihre Tabellen – an
           einem Ort.
         </p>
+      </section>
+
+      <section class="card fav-strip" aria-labelledby="strip-title">
+        <h2 id="strip-title" class="fav-strip__title">Meine Teams</h2>
+        <div id="favorite-strip" class="fav-strip__content"></div>
       </section>
 
       <section
@@ -119,6 +130,14 @@
               <button
                 class="chip"
                 type="button"
+                data-filter="favorites"
+                aria-pressed="false"
+              >
+                ★ Meine Teams
+              </button>
+              <button
+                class="chip"
+                type="button"
                 data-filter="upcoming"
                 aria-pressed="false"
               >
@@ -155,7 +174,16 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>&copy; 2026 The Football Page</p>
-        <p>Einzelprojekt · Berner Fachhochschule</p>
+        <p>
+          Daten:
+          <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener"
+            >ESPN</a
+          >
+          ·
+          <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener"
+            >TheSportsDB</a
+          >
+        </p>
       </div>
     </footer>
   </body>

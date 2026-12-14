@@ -18,9 +18,19 @@
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+      defer
+    ></script>
     <script type="module" src="../js/main.js"></script>
   </head>
   <body data-page="favorites">
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <noscript
+      ><p class="noscript">
+        Bitte aktiviere JavaScript, um Spiele und Tabellen zu laden.
+      </p></noscript
+    >
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -69,6 +79,61 @@
           <span id="favorites-count" class="badge">0 / 10</span>
         </div>
         <div id="favorite-list" aria-live="polite"></div>
+      </section>
+
+      <section id="vergleich" class="section" aria-labelledby="chart-title">
+        <div class="section-header">
+          <div>
+            <h2 id="chart-title">Teamvergleich</h2>
+            <p class="text-muted">
+              Vergleiche deine Teams – auch über verschiedene Ligen hinweg.
+            </p>
+          </div>
+          <label class="field field--inline">
+            <span class="visually-hidden">Kennzahl wählen</span>
+            <select id="chart-metric" class="select">
+              <option value="ppg">Punkte pro Spiel</option>
+              <option value="points">Punkte</option>
+              <option value="goalsFor">Geschossene Tore</option>
+              <option value="goalsAgainst">Gegentore</option>
+              <option value="goalDiff">Tordifferenz</option>
+            </select>
+          </label>
+        </div>
+        <div id="chart-wrapper" class="card chart-card">
+          <canvas
+            id="favorites-chart"
+            role="img"
+            aria-label="Balkendiagramm: Vergleich der Lieblingsteams"
+          ></canvas>
+        </div>
+        <div id="chart-empty" class="state state--empty" hidden>
+          <strong>Noch kein Vergleich</strong>
+          <p>Speichere mindestens zwei Teams, um sie zu vergleichen.</p>
+        </div>
+      </section>
+
+      <section id="tabellen" class="section" aria-labelledby="standings-title">
+        <div class="section-header">
+          <div>
+            <h2 id="standings-title">Tabellen</h2>
+            <p class="text-muted">
+              Die aktuellen Ligatabellen deiner Teams – Favoriten sind markiert.
+            </p>
+          </div>
+        </div>
+        <div
+          id="standings-tabs"
+          class="tabs"
+          role="tablist"
+          aria-label="Liga auswählen"
+        ></div>
+        <div
+          id="standings-panel"
+          class="card standings-panel"
+          role="tabpanel"
+          aria-live="polite"
+        ></div>
       </section>
 
       <section
@@ -121,7 +186,16 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>&copy; 2026 The Football Page</p>
-        <p>Einzelprojekt · Berner Fachhochschule</p>
+        <p>
+          Daten:
+          <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener"
+            >ESPN</a
+          >
+          ·
+          <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener"
+            >TheSportsDB</a
+          >
+        </p>
       </div>
     </footer>
   </body>

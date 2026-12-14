@@ -2,11 +2,38 @@
    Layout: Container, Header, Navigation, Seitenbereiche, Footer
    Mobile-first – grössere Bildschirme werden per Media Query ergänzt.
    ========================================================================== */
+
 .container {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--space-4);
+}
+
+/* ---------- Barrierefreiheit ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: #062113;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.noscript {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-warning);
+  color: #1a1300;
+  text-align: center;
 }
 
 /* ---------- Header ---------- */
@@ -149,8 +176,8 @@ main {
 
 .hero {
   position: relative;
-  margin-bottom: var(--space-6);
-  padding: var(--space-6) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding: var(--space-5) var(--space-4);
   overflow: hidden;
   background:
     radial-gradient(
@@ -172,7 +199,7 @@ main {
   max-width: 52ch;
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
 }
 
 .hero--compact {
@@ -253,7 +280,12 @@ main {
   }
 
   .hero {
+    margin-bottom: var(--space-6);
     padding: var(--space-7) var(--space-6);
+  }
+
+  .hero p {
+    font-size: var(--fs-lg);
   }
 
   .footer-inner {

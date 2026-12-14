@@ -5,7 +5,7 @@
 export class ApiError extends Error {
   constructor(message, status = 0) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.status = status;
   }
 }
@@ -17,13 +17,17 @@ async function request(url, timeout) {
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) {
-      throw new ApiError(`Die Daten konnten nicht geladen werden (HTTP ${response.status}).`, response.status);
+      throw new ApiError(
+        `Die Daten konnten nicht geladen werden (HTTP ${response.status}).`,
+        response.status,
+      );
     }
     return await response.json();
   } catch (error) {
-    if (error.name === 'AbortError') throw new ApiError('Der Server antwortet nicht (Zeitüberschreitung).');
+    if (error.name === "AbortError")
+      throw new ApiError("Der Server antwortet nicht (Zeitüberschreitung).");
     if (error instanceof ApiError) throw error;
-    throw new ApiError('Keine Verbindung zum Datenanbieter.');
+    throw new ApiError("Keine Verbindung zum Datenanbieter.");
   } finally {
     clearTimeout(timer);
   }
@@ -37,7 +41,8 @@ export async function fetchJson(url, { timeout = 10000, retries = 1 } = {}) {
     return await request(url, timeout);
   } catch (error) {
     const retryable = error.status === 0 || error.status >= 500;
-    if (retries > 0 && retryable) return fetchJson(url, { timeout, retries: retries - 1 });
+    if (retries > 0 && retryable)
+      return fetchJson(url, { timeout, retries: retries - 1 });
     throw error;
   }
 }
