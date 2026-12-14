@@ -1,5 +1,5 @@
 /**
- * Startseite: Aktuelle Spiele aller Ligen des Tages.
+ * Startseite: Aktuelle Spiele aller Ligen mit Datumsauswahl, Filtern und Pagination.
  */
 import { CACHE_TTL, LEAGUES, LEAGUES_PER_PAGE } from "../config.js";
 import { getMatchesByDate } from "../services/football.js";
