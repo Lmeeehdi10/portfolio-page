@@ -721,3 +721,159 @@
     align-items: flex-end;
   }
 }
+
+/* ==========================================================================
+   Tabellen
+   ========================================================================== */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.tab {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #062113;
+}
+
+.standings-panel {
+  padding: var(--space-2);
+}
+
+.standings-panel > .state {
+  border: 0;
+}
+
+.table-group-title {
+  margin: var(--space-4) var(--space-2) var(--space-2);
+  font-size: var(--fs-md);
+}
+
+.standings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.standings th,
+.standings td {
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+}
+
+.standings th {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.standings tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.standings tbody tr:hover {
+  background: var(--color-surface-2);
+}
+
+.standings .col-rank {
+  width: 2.5em;
+  border-left: 3px solid var(--zone, transparent);
+}
+
+.standings .col-team {
+  text-align: left;
+}
+
+.standings .col-points {
+  font-weight: 700;
+}
+
+.standings tr.is-favorite {
+  background: var(--color-accent-soft);
+}
+
+.standings tr.is-favorite td {
+  font-weight: 700;
+}
+
+.table-team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.table-team span:not(.star) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star {
+  color: var(--color-warning);
+}
+
+/* Auf kleinen Bildschirmen werden Zusatzspalten ausgeblendet – keine Scrollleiste */
+.standings .col-optional {
+  display: none;
+}
+
+.table-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) var(--space-2) var(--space-2);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.table-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.zone-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--zone);
+  border-radius: 2px;
+}
+
+@media (min-width: 600px) {
+  .standings .col-optional {
+    display: table-cell;
+  }
+
+  .standings th,
+  .standings td {
+    padding: var(--space-2);
+  }
+}
+
+@media (min-width: 768px) {
+  .standings-panel {
+    padding: var(--space-4);
+  }
+}
