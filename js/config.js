@@ -3,8 +3,8 @@
  */
 
 export const API = {
-  espnSite: "https://site.api.espn.com/apis/site/v2/sports/soccer",
-  espnStandings: "https://site.api.espn.com/apis/v2/sports/soccer",
+  espnSite: "https://site.web.api.espn.com/apis/site/v2/sports/soccer",
+  espnStandings: "https://site.web.api.espn.com/apis/v2/sports/soccer",
   // "123" ist der öffentliche Gratis-Key von TheSportsDB
   sportsDb: "https://www.thesportsdb.com/api/v1/json/123",
 };
